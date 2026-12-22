@@ -1,5 +1,7 @@
 # San Nunca, un pueblo de agentes en vivo
 
+**[Ver el pueblo en vivo](https://pueblo-de-agentes.vercel.app)**
+
 Dieciocho agentes con personalidad, oficio, dinero, memoria y relaciones viven en un pueblo mexicano simulado. Una página pública muestra en tiempo real lo que hacen, lo que se dicen y los pleitos que se arman entre ellos.
 
 El experimento detrás: ¿a la gente le engancha observar agentes, sin controlar nada?
