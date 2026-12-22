@@ -1,111 +1,111 @@
-# San Nunca, un pueblo de agentes en vivo
+# San Nunca, a live town of agents
 
-**[Ver el pueblo en vivo](https://pueblo-de-agentes.vercel.app)**
+**[Watch the town live](https://pueblo-de-agentes.vercel.app)**
 
-Dieciocho agentes con personalidad, oficio, dinero, memoria y relaciones viven en un pueblo mexicano simulado. Una página pública muestra en tiempo real lo que hacen, lo que se dicen y los pleitos que se arman entre ellos.
+Eighteen agents with personalities, trades, money, memory and relationships live in a simulated Mexican town. A public page shows in real time what they do, what they say to each other and the feuds that break out between them. The page and the dialogues are in Spanish.
 
-El experimento detrás: ¿a la gente le engancha observar agentes, sin controlar nada?
+The experiment behind it: do people get hooked on watching agents without controlling anything?
 
-![Dos vecinos se pelean en la plaza](docs/pueblo.png)
+![Two neighbors fighting in the plaza](docs/pueblo.png)
 
-## Qué se puede hacer
+## What you can do
 
-- **Mirar.** El mapa muestra a cada vecino caminando, trabajando y hablando.
-- **Seguir a alguien.** Al elegir a un vecino se ve qué piensa, a quién quiere, qué planea y qué recuerda, incluido quién se lo contó.
-- **Leer la bitácora y los pleitos.** Cada conflicto guarda su causa, su temperatura y sus momentos clave.
-- **Repetir.** «Ver la escena» regresa el pueblo a ese instante. La dirección (`?m=temporada.tick`) se puede compartir.
-- **Volver.** Al regresar, la página resume lo que pasó mientras no estabas.
+- **Watch.** The map shows every neighbor walking, working and talking.
+- **Follow someone.** Pick a neighbor to see what they think, who they like, what they are planning and what they remember, including who told them.
+- **Read the log and the feuds.** Each conflict keeps its cause, its temperature and its key moments.
+- **Replay.** "Ver la escena" (watch the scene) takes the town back to that instant. The address (`?m=season.tick`) can be shared.
+- **Come back.** When you return, the page sums up what happened while you were away.
 
-## Qué es real y qué es simulado
+## What is real and what is simulated
 
-| Parte | Cómo funciona |
+| Part | How it works |
 | --- | --- |
-| Decisiones: a quién buscar, a quién creerle, perdonar o no | Las toma cada agente con reglas, sus rasgos y su memoria. No están escritas de antemano. |
-| Frases de los diálogos | Repertorio escrito a mano, que se llena con lo que cada agente sabe. |
-| Chispas de cada mañana, como «Beto habló mal del pan de Chayo» | Lista escrita a mano ([`semillas.ts`](src/sim/semillas.ts)). Lo que sigue depende del pueblo. |
-| Modelo de lenguaje | **Apagado.** Hay una función opcional para reescribir una escena con Claude. |
+| Decisions: who to look for, who to believe, whether to forgive | Each agent makes them with rules, its traits and its memory. They are not scripted. |
+| Dialogue lines | A hand-written repertoire, filled in with what each agent knows. |
+| Each morning's sparks, such as "Beto badmouthed Chayo's bread" | A hand-written list ([`semillas.ts`](src/sim/semillas.ts)). What follows depends on the town. |
+| Language model | **Off.** There is an optional feature to rewrite a scene with Claude. |
 
-Los personajes son inventados.
+The characters are fictional.
 
-## Cómo funciona
+## How it works
 
-**No hay un servidor corriendo el pueblo.** El estado es una función de la temporada y la hora. Cada navegador simula desde el inicio de la temporada hasta el momento actual, lo que toma menos de un segundo, y todos llegan a la misma historia. Así está siempre encendido sin costar nada.
+**There is no server running the town.** The state is a function of the season and the time. Each browser simulates from the start of the season to the present moment, which takes less than a second, and they all arrive at the same story. That way it is always on and costs nothing.
 
-- 1 tick son 2 segundos reales y 2 minutos del pueblo.
-- Un día dura 18 minutos, porque la noche se salta. Una temporada son 80 días, 24 horas reales. Al terminar, el pueblo olvida y empieza otra.
+- 1 tick is 2 real seconds and 2 town minutes.
+- A day lasts 18 minutes, because the night is skipped. A season is 80 days, 24 real hours. When it ends, the town forgets and another one begins.
 
 ```
-src/sim/      El pueblo. Sin DOM, sin red y sin reloj: solo (temporada, tick) → estado
-  elenco.ts     Los 18 agentes: rasgos, oficio, meta y casa
-  semillas.ts   Chispas de cada mañana y cosas que se pueden robar
-  mundo.ts      Memoria, relaciones, agenda, conflictos, deudas, romances y robos
-  dialogos.ts   El repertorio de frases
-src/ui/       Dibujo en SVG, reloj y paneles
-api/escena.ts Escenas con Claude (opcional)
+src/sim/      The town. No DOM, no network and no clock: just (season, tick) → state
+  elenco.ts     The 18 agents: traits, trade, goal and home
+  semillas.ts   Each morning's sparks and things that can be stolen
+  mundo.ts      Memory, relationships, schedule, conflicts, debts, romances and thefts
+  dialogos.ts   The repertoire of lines
+src/ui/       SVG drawing, clock and panels
+api/escena.ts Scenes with Claude (optional)
 ```
 
-### La cabeza de un agente
+### Inside an agent's head
 
-El diseño toma la idea de memoria, reflexión y plan de [Generative Agents (Park et al., 2023)](https://arxiv.org/abs/2304.03442), con reglas en lugar de un modelo.
+The design takes the idea of memory, reflection and planning from [Generative Agents (Park et al., 2023)](https://arxiv.org/abs/2304.03442), with rules instead of a model.
 
-1. **Memoria.** Un agente solo sabe lo que vio o lo que le contaron. Cada recuerdo guarda su fuente y cuánto se ha inflado de boca en boca. Lo leve y lo viejo se olvida.
-2. **Reflexión.** Al amanecer, lo más fuerte del día anterior cambia su opinión de alguien.
-3. **Plan.** Arma su día según su horario y sus gustos. Si trae un pendiente con alguien, cambia su tarde para encontrárselo.
-4. **Acción.** Reclama, se disculpa, presta, paga, chismea, se declara o media.
+1. **Memory.** An agent only knows what it saw or what it was told. Each memory keeps its source and how much it has been inflated by word of mouth. Minor and old things are forgotten.
+2. **Reflection.** At dawn, the strongest event of the previous day changes its opinion of someone.
+3. **Plan.** It builds its day from its schedule and its tastes. If it has unfinished business with someone, it changes its afternoon to run into them.
+4. **Action.** It confronts, apologizes, lends, pays, gossips, declares its love or mediates.
 
-Un ejemplo que nadie escribió, de los primeros seis días de la temporada 1: a Chayo le roban la caja de las conchas y culpa al alcalde, que es inocente. Se pelean dos veces en la plaza y dejan de hablarse. El Padre Julián la convence de pedir perdón y el alcalde no se lo da.
+An example nobody wrote, from the first six days of season 1: someone steals Chayo's box of conchas (sweet bread) and Chayo blames the mayor, who is innocent. They fight twice in the plaza and stop speaking. Father Julián persuades Chayo to apologize, and the mayor refuses to forgive.
 
-## Correrlo
+## Run it
 
-Necesita Node 22 o más reciente.
+It needs Node 22 or newer.
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm test             # reglas del pueblo, reloj y función de escenas
+npm test             # town rules, clock and scene function
 npx playwright install && npm run test:e2e
-npm run build:demo   # un solo HTML que se abre sin servidor, en dist-demo/
-npm run cronica -- 1 12   # imprime los primeros 12 días de la temporada 1
+npm run build:demo   # a single HTML file that opens without a server, in dist-demo/
+npm run cronica -- 1 12   # prints the first 12 days of season 1
 ```
 
-Las pruebas simulan cinco temporadas completas y revisan que nadie atraviese paredes, hable a distancia ni reclame algo que no le tocaba. Las de navegador comparan la huella del pueblo entre Node, Chromium, Firefox y WebKit en GitHub Actions.
+The tests simulate five full seasons and check that nobody walks through walls, talks from a distance or complains about something that wasn't theirs to complain about. The browser tests compare the town's fingerprint across Node, Chromium, Firefox and WebKit in GitHub Actions.
 
-## Desplegar en Vercel
+## Deploy to Vercel
 
-Importa el repositorio. `vercel.json` ya trae la configuración y no hace falta ninguna variable.
+Import the repository. `vercel.json` already has the configuration and no variables are needed.
 
-### Medición: cuánto se queda la gente y si vuelve
+### Measurement: how long people stay and whether they return
 
-Usa Vercel Web Analytics, que se activa en la pestaña Analytics del proyecto. Los resultados aparecen ahí, en la lista de páginas:
+It uses Vercel Web Analytics, which is turned on in the project's Analytics tab. The results show up there, in the list of pages:
 
-| Página en el panel | Qué cuenta |
+| Page in the dashboard | What it counts |
 | --- | --- |
-| `/visita/primera` | Visitas de un navegador que no había venido |
-| `/visita/regresa-antes-de-1-dia`, `/visita/regresa-en-1-a-7-dias`, `/visita/regresa-despues-de-7-dias` | Regresos, según cuánto tardaron |
-| `/permanencia/1-min`, `5-min`, `15-min`, `30-min` | Visitas que llegaron a ese tiempo con la página a la vista |
+| `/visita/primera` | Visits from a browser that had not been here before |
+| `/visita/regresa-antes-de-1-dia`, `/visita/regresa-en-1-a-7-dias`, `/visita/regresa-despues-de-7-dias` | Return visits, by how long they took: under 1 day, 1 to 7 days, over 7 days |
+| `/permanencia/1-min`, `5-min`, `15-min`, `30-min` | Visits that reached that time with the page in view |
 
-Para leerlo: `/permanencia/5-min` entre la suma de todas las `/visita/…` da la proporción que se quedó al menos cinco minutos. Una pausa de más de 30 minutos inicia otra visita.
+To read it: `/permanencia/5-min` divided by the sum of all the `/visita/…` pages gives the share that stayed at least five minutes. A pause of more than 30 minutes starts another visit.
 
-No usa cookies y a Vercel solo llega la etiqueta, no el vecino que se sigue ni la escena que se repite. La fecha de la última visita se queda en el navegador. Abre una vez `/?no-contar` en tu propio navegador para no contarte.
+It uses no cookies, and Vercel only receives the label, not which neighbor is being followed or which scene is replayed. The date of the last visit stays in the browser. Open `/?no-contar` once in your own browser so you are not counted.
 
-El plan gratuito incluye 50,000 eventos al mes entre todos los proyectos de la cuenta y conserva un mes de datos. Cada visita usa de 1 a 5. Si se rebasa, Vercel deja de contar unos días y no cobra ([límites](https://vercel.com/docs/analytics/limits-and-pricing)).
+The free plan includes 50,000 events a month across all the projects in the account and keeps one month of data. Each visit uses 1 to 5. If the limit is exceeded, Vercel stops counting for a few days and does not charge ([limits](https://vercel.com/docs/analytics/limits-and-pricing)).
 
-### Escenas escritas por Claude (opcional, tiene costo)
+### Scenes written by Claude (optional, costs money)
 
-Cada ocho días del pueblo, Claude reescribe la plática más fuerte de un día ya terminado y aparece en la bitácora. No cambia lo que pasó. Para encenderla se definen tres variables y se vuelve a desplegar:
+Every eight town days, Claude rewrites the most intense conversation of a day that has already ended, and it appears in the log. It does not change what happened. To turn it on, set three variables and redeploy:
 
-| Variable | Valor |
+| Variable | Value |
 | --- | --- |
 | `ESCENAS_CON_MODELO` | `1` |
-| `ANTHROPIC_API_KEY` | Tu llave |
+| `ANTHROPIC_API_KEY` | Your key |
 | `VITE_ESCENAS` | `1` |
 
-El costo no depende de cuánta gente mire. Hay a lo más 9 escenas distintas cada 24 horas y la respuesta se guarda en la caché de Vercel. Con `claude-opus-5-6` a $4 y $20 USD por millón de tokens de entrada y salida, y suponiendo unos 1,000 de entrada y 1,000 de salida, cada escena cuesta cerca de $0.024 USD: unos $0.22 al día o $6.50 al mes. Es una estimación, no una medición: esta función solo se ha probado con un cliente simulado.
+The cost does not depend on how many people are watching. There are at most 9 different scenes every 24 hours, and the response is stored in Vercel's cache. With `claude-opus-5-6` at $4 and $20 USD per million input and output tokens, and assuming about 1,000 input and 1,000 output, each scene costs about $0.024 USD: roughly $0.22 a day or $6.50 a month. This is an estimate, not a measurement: the feature has only been tested with a simulated client.
 
-La caché es por región y puede vaciarse antes de tiempo, así que el número de llamadas puede ser mayor. Para tener un tope firme, pon un límite de gasto en la consola de Anthropic. Claude Opus 5.6 requiere retención de datos de 30 días.
+The cache is per region and can be cleared early, so the number of calls may be higher. For a hard cap, set a spending limit in the Anthropic console. Claude Opus 5.6 requires 30-day data retention.
 
-## Límites conocidos
+## Known limits
 
-- Cambiar una regla en `src/sim` cambia la historia de la temporada en curso y rompe los enlaces a momentos anteriores. Si lo haces a propósito, sube `VERSION_REGLAS`.
-- Las frases se repiten si se mira durante horas.
-- La medición no ve a quien bloquea analíticas o pide no ser rastreado, así que cuenta de menos. Quien borra los datos de su navegador cuenta como primera visita.
+- Changing a rule in `src/sim` changes the story of the current season and breaks links to earlier moments. If you do it on purpose, bump `VERSION_REGLAS`.
+- The lines repeat if you watch for hours.
+- The measurement does not see people who block analytics or ask not to be tracked, so it undercounts. Anyone who clears their browser data counts as a first visit.
