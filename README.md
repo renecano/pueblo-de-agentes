@@ -51,7 +51,7 @@ El diseño toma la idea de memoria, reflexión y plan de [Generative Agents (Par
 3. **Plan.** Arma su día según su horario y sus gustos. Si trae un pendiente con alguien, cambia su tarde para encontrárselo.
 4. **Acción.** Reclama, se disculpa, presta, paga, chismea, se declara o media.
 
-Un ejemplo que nadie escribió: a Chayo le roban la caja de las conchas, culpa al alcalde porque le cae mal, se pelean en la cantina, un vecino que sí vio le cuenta quién fue y Chayo tiene que pedir perdón.
+Un ejemplo que nadie escribió, de los primeros seis días de la temporada 1: a Chayo le roban la caja de las conchas y culpa al alcalde, que es inocente. Se pelean dos veces en la plaza y dejan de hablarse. El Padre Julián la convence de pedir perdón y el alcalde no se lo da.
 
 ## Correrlo
 
