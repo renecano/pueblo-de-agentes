@@ -10,6 +10,7 @@ import { muneco, pueblo } from './ui/dibujo.js';
 import { el, h } from './ui/dom.js';
 import { Reloj, leerMomento } from './ui/reloj.js';
 import { ponerAlDia } from './ui/resumen.js';
+import { medir } from './ui/vercel.js';
 import { diaConEscena } from './sim/escena.js';
 
 const DEMO = import.meta.env.MODE === 'demo';
@@ -431,6 +432,9 @@ function cuadro(): void {
 
 // Para mirar por dentro desde la consola, y para que las pruebas comparen motores.
 Object.assign(window, { sanNunca: { get mundo() { return mundo; }, Mundo } });
+
+if (DEMO) document.querySelector('.aviso')?.remove();
+else medir();
 
 const pedido = leerMomento(new URLSearchParams(location.search).get('m'));
 if (pedido) reloj.irA(...pedido);

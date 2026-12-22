@@ -108,6 +108,7 @@ ol, .lista { margin: 0; padding: 0; list-style: none; }
 
 footer { background: var(--bug); color: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; padding: clamp(28px, 4vw, 48px) max(20px, 4vw); }
 footer h2 { font-size: 23px; margin-bottom: 8px; color: var(--sol); }
+footer .aviso { grid-column: 1 / -1; font-size: 14.5px; max-width: 90ch; }
 
 @media (max-width: 1080px) {
   main { grid-template-columns: minmax(0, 1fr); }

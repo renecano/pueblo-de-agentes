@@ -74,6 +74,22 @@ Las pruebas simulan cinco temporadas completas y revisan que nadie atraviese par
 
 Importa el repositorio. `vercel.json` ya trae la configuración y no hace falta ninguna variable.
 
+### Medición: cuánto se queda la gente y si vuelve
+
+Usa Vercel Web Analytics, que se activa en la pestaña Analytics del proyecto. Los resultados aparecen ahí, en la lista de páginas:
+
+| Página en el panel | Qué cuenta |
+| --- | --- |
+| `/visita/primera` | Visitas de un navegador que no había venido |
+| `/visita/regresa-antes-de-1-dia`, `/visita/regresa-en-1-a-7-dias`, `/visita/regresa-despues-de-7-dias` | Regresos, según cuánto tardaron |
+| `/permanencia/1-min`, `5-min`, `15-min`, `30-min` | Visitas que llegaron a ese tiempo con la página a la vista |
+
+Para leerlo: `/permanencia/5-min` entre la suma de todas las `/visita/…` da la proporción que se quedó al menos cinco minutos. Una pausa de más de 30 minutos inicia otra visita.
+
+No usa cookies y a Vercel solo llega la etiqueta, no el vecino que se sigue ni la escena que se repite. La fecha de la última visita se queda en el navegador. Abre una vez `/?no-contar` en tu propio navegador para no contarte.
+
+El plan gratuito incluye 50,000 eventos al mes entre todos los proyectos de la cuenta y conserva un mes de datos. Cada visita usa de 1 a 5. Si se rebasa, Vercel deja de contar unos días y no cobra ([límites](https://vercel.com/docs/analytics/limits-and-pricing)).
+
 ### Escenas escritas por Claude (opcional, tiene costo)
 
 Cada ocho días del pueblo, Claude reescribe la plática más fuerte de un día ya terminado y aparece en la bitácora. No cambia lo que pasó. Para encenderla se definen tres variables y se vuelve a desplegar:
@@ -92,4 +108,4 @@ La caché es por región y puede vaciarse antes de tiempo, así que el número d
 
 - Cambiar una regla en `src/sim` cambia la historia de la temporada en curso y rompe los enlaces a momentos anteriores. Si lo haces a propósito, sube `VERSION_REGLAS`.
 - Las frases se repiten si se mira durante horas.
-- No se mide la audiencia. Para responder la pregunta del experimento falta registrar cuánto tiempo se queda la gente y si vuelve.
+- La medición no ve a quien bloquea analíticas o pide no ser rastreado, así que cuenta de menos. Quien borra los datos de su navegador cuenta como primera visita.
