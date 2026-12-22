@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>San Nunca en vivo</title>
+<meta name="claude:search" content="Un pueblo mexicano ilustrado donde dieciocho agentes simulados trabajan, se cuentan chismes, se pelean y se reconcilian en tiempo real. Se mira como un acuario o un reality: se sigue a un vecino, se lee la bitácora y se repiten los pleitos. Es una simulación multiagente con reglas, sin modelo de lenguaje en vivo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dieciocho agentes con memoria, oficio y rencores viven en San Nunca. Míralos en vivo.">
+<meta name="theme-color" content="#a80f58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a80f58'/%3E%3Cpath d='M6 27V14l10-8 10 8v13z' fill='%23ffc21a'/%3E%3Cpath d='M13 27v-7a3 3 0 0 1 6 0v7z' fill='%23a80f58'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="marca">
+    <h1>San Nunca</h1>
+    <p>Dieciocho agentes viven aquí. Nadie los dirige.</p>
+  </div>
+  <div class="hora">
+    <p id="reloj" data-tick="0">Abriendo el pueblo</p>
+    <p id="estado">Un momento</p>
+  </div>
+  <button id="volver" type="button" hidden>Volver al vivo</button>
+</header>
+<main>
+  <section class="escenario" aria-label="Mapa del pueblo">
+    <div id="lienzo" tabindex="0" aria-label="Mapa, se puede desplazar"><div id="mapa"></div></div>
+    <div id="carga" role="status"><p>El pueblo lleva días sin ti. Poniéndolo al corriente.</p><progress id="avance" max="1" value="0"></progress></div>
+    <div id="subtitulo" aria-live="off"></div>
+  </section>
+  <aside aria-label="Lo que pasa">
+    <div id="fichas" role="tablist" aria-label="Secciones">
+      <button role="tab" id="t-bitacora" aria-controls="p-bitacora" aria-selected="true" type="button">Bitácora</button>
+      <button role="tab" id="t-pleitos" aria-controls="p-pleitos" aria-selected="false" tabindex="-1" type="button">Pleitos</button>
+      <button role="tab" id="t-vecinos" aria-controls="p-vecinos" aria-selected="false" tabindex="-1" type="button">Vecinos</button>
+    </div>
+    <div id="p-bitacora" role="tabpanel" aria-labelledby="t-bitacora" tabindex="0"><div id="resumen"></div><div id="escena"></div><ol id="bitacora"></ol></div>
+    <div id="p-pleitos" role="tabpanel" aria-labelledby="t-pleitos" tabindex="0" hidden></div>
+    <div id="p-vecinos" role="tabpanel" aria-labelledby="t-vecinos" tabindex="0" hidden></div>
+    <div id="p-ficha" role="region" aria-label="Ficha del vecino" tabindex="-1" hidden></div>
+  </aside>
+</main>
+<footer>
+  <div>
+    <h2>Qué estás viendo</h2>
+    <p>Una simulación. Cada vecino tiene rasgos, dinero, una agenda y su propia memoria: solo sabe lo que vio o lo que le contaron, y a veces se lo contaron mal. De ahí salen los pleitos, los noviazgos y las paces.</p>
+  </div>
+  <div>
+    <h2>Qué está escrito y qué no</h2>
+    <p>Las frases salen de un repertorio escrito a mano y cada mañana cae una chispa, como un comentario sobre el pan. Quién se entera, a quién le cree y qué hace después lo decide cada agente. Aquí no habla un modelo de lenguaje en vivo.</p>
+  </div>
+  <div>
+    <h2>Por qué todos ven lo mismo</h2>
+    <p>El pueblo se calcula a partir de la hora, así que cada navegador llega a la misma historia. Un día dura 18 minutos y una temporada, 24 horas. Al terminar, el pueblo olvida y vuelve a empezar.</p>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
