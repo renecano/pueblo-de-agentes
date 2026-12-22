@@ -405,7 +405,8 @@ function cuadro(): void {
     mundo = new Mundo(m.temporada);
     preparando = true;
   }
-  const fin = performance.now() + 24;
+  // Al abrir se avanza en tramos largos: si el navegador limita los cuadros, la carga no se eterniza.
+  const fin = performance.now() + (preparando ? 150 : 24);
   const inicio = mundo.tick;
   while (mundo.tick < m.tick && performance.now() < fin) mundo.paso();
   if (mundo.tick < m.tick) {
